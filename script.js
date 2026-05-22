@@ -138,8 +138,13 @@ document.addEventListener('DOMContentLoaded', () => {
         const finalCustomers = Math.round(currentCustomers);
         const finalProfit = cumulativeRevenue - cumulativeExpenses;
         
+        const currentLang = document.getElementById('languageSelect').value;
+        const isBg = currentLang === 'bg';
+
         // Update Chart
         metricsChart.data.labels = labels;
+        metricsChart.data.datasets[0].label = isBg ? 'Клиенти' : 'Customers';
+        metricsChart.data.datasets[1].label = isBg ? 'Печалба' : 'Profit';
         metricsChart.data.datasets[0].data = customersData;
         metricsChart.data.datasets[1].data = profitData;
         metricsChart.update();
@@ -148,14 +153,25 @@ document.addEventListener('DOMContentLoaded', () => {
         const tUnit = timeUnit.value.toLowerCase();
         
         if (firstProfitable > -1) {
-            summary.status.textContent = `Profitable in ${tUnit} #${firstProfitable}`;
+            if (isBg) {
+                const bgUnit = tUnit === 'week' ? 'седмица' : 'месец';
+                summary.status.textContent = `Печелившо през ${bgUnit} #${firstProfitable}`;
+            } else {
+                summary.status.textContent = `Profitable in ${tUnit} #${firstProfitable}`;
+            }
             summary.status.style.color = '';
         } else {
-            summary.status.textContent = 'Not profitable within this timeframe';
+            summary.status.textContent = isBg ? 'Не е печелившо в тази времева рамка' : 'Not profitable within this timeframe';
             summary.status.style.color = '#e03434';
         }
 
-        summary.period.textContent = `At ${tUnit} #${p}:`;
+        if (isBg) {
+            const bgUnit = tUnit === 'week' ? 'седмица' : 'месец';
+            summary.period.textContent = `На ${bgUnit} #${p}:`;
+        } else {
+            summary.period.textContent = `At ${tUnit} #${p}:`;
+        }
+        
         summary.customers.textContent = finalCustomers.toLocaleString();
         summary.revenue.textContent = formatCurrency(cumulativeRevenue);
         summary.expenses.textContent = formatCurrency(cumulativeExpenses);
@@ -163,7 +179,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Avg Retention = 1 / Churn Rate
         let retention = vals.ccr > 0 ? (1 / vals.ccr).toFixed(2) : '∞';
-        summary.retention.textContent = `${retention} ${tUnit}s`;
+        if (isBg) {
+            const retUnit = tUnit === 'week' ? 'седмици' : 'месеци';
+            summary.retention.textContent = `${retention} ${retUnit}`;
+        } else {
+            summary.retention.textContent = `${retention} ${tUnit}s`;
+        }
 
         // ROI = (Profit / Expenses) * 100
         let roi = cumulativeExpenses > 0 ? ((finalProfit / cumulativeExpenses) * 100).toFixed(2) : 0;
@@ -190,6 +211,83 @@ document.addEventListener('DOMContentLoaded', () => {
     // Settings listeners
     periodsInput.addEventListener('input', updateCalculator);
     timeUnit.addEventListener('change', updateCalculator);
+
+    // Language Translation
+    const languageSelect = document.getElementById('languageSelect');
+    
+    const bgTranslations = {
+        'RESULTSPREDICTOR': 'РЕЗУЛТАТИ-ПРЕДСКАЗАТЕЛ',
+        'EMAIL CAMPAIGN': 'ИМЕЙЛ КАМПАНИЯ',
+        'Time Unit': 'Единица време',
+        'Week': 'Седмица',
+        'Month': 'Месец',
+        'Number of Periods': 'Брой периоди',
+        'Currency': 'Валута',
+        '$ USD': '$ Щатски долар',
+        'Would you like to leverage a widget like this one in your campaigns?': 'Бихте ли искали да използвате подобен уиджет във вашите кампании?',
+        'Widget like this are always valued by customers.': 'Подобни уиджети винаги се оценяват от клиентите.',
+        'They are a great way to stimulate engagement and get more people to talk about your products.': 'Те са чудесен начин да стимулирате ангажираността и да накарате повече хора да говорят за вашите продукти.',
+        "It's also a great way to generate leads.": 'Това също е чудесен начин за генериране на потенциални клиенти.',
+        'Click here to learn more about how to get one.': 'Щракнете тук, за да научите повече как да получите такъв.',
+        'Logo: Designed by ': 'Лого: Дизайн на ',
+        'Metrics Over Time': 'Метрики във времето',
+        'Profit': 'Печалба',
+        'Customers': 'Клиенти',
+        'Period': 'Период',
+        'Revenue': 'Приходи',
+        'Launching Customers': 'Начални клиенти',
+        'Revenue Per Conversion': 'Приход за конверсия',
+        'Customer Growth Rate': 'Темп на растеж на клиентите',
+        'Average Response Rate': 'Среден процент на отговор',
+        'Expenses': 'Разходи',
+        'Customer Churn Rate': 'Процент на оттеглени клиенти',
+        'Variable Cost': 'Променливи разходи',
+        'Fixed Costs': 'Фиксирани разходи',
+        'Starting Cost': 'Начални разходи',
+        'Campaign Summary': 'Резюме на кампанията',
+        'Total Profit': 'Обща печалба',
+        'Average Retention': 'Средно задържане',
+        'Return on Investment': 'Възвръщаемост на инвестициите',
+        'Export Data': 'Експортиране на данни',
+        'Download CSV': 'Изтегли CSV',
+        'Load Data': 'Зареждане на данни',
+        'Load CSV': 'Зареди CSV',
+        "Let's connect": 'Свържете се с нас'
+    };
+
+    let originalTexts = new Map();
+
+    function translateApp(lang) {
+        if (originalTexts.size === 0) {
+            document.querySelectorAll('h2, h3, h4, span, p, a, label, button, .chart-x-axis, option').forEach(el => {
+                Array.from(el.childNodes).forEach(node => {
+                    if (node.nodeType === Node.TEXT_NODE && node.textContent.trim() !== '') {
+                        originalTexts.set(node, node.textContent);
+                    }
+                });
+            });
+        }
+
+        const dict = lang === 'bg' ? bgTranslations : {};
+        
+        for (let [node, originalText] of originalTexts.entries()) {
+            let trimText = originalText.trim();
+            // Skip placeholders or items we shouldn't translate
+            if (trimText === '🇺🇸 English' || trimText === '🇧🇬 Български' || trimText === 'Freepik' || !isNaN(trimText)) continue;
+            
+            if (dict[trimText]) {
+                node.textContent = originalText.replace(trimText, dict[trimText]);
+            } else if (lang === 'en') {
+                node.textContent = originalText;
+            }
+        }
+
+        updateCalculator();
+    }
+
+    languageSelect.addEventListener('change', (e) => {
+        translateApp(e.target.value);
+    });
 
     // Init
     initChart();
