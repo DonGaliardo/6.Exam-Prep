@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results Predictor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard">
+        
+        <!-- Left Sidebar -->
+        <aside class="sidebar sidebar-left">
+            <div class="logo-container">
+                <i class="fas fa-eye logo-icon"></i>
+                <h2>RESULTSPREDICTOR</h2>
+                <span>EMAIL CAMPAIGN</span>
+            </div>
+
+            <div class="card settings-card">
+                <div class="input-group">
+                    <div class="select-wrapper">
+                        <span>🇺🇸 English</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label>Time Unit</label>
+                    <div class="select-wrapper">
+                        <select id="timeUnit">
+                            <option value="Week">Week</option>
+                            <option value="Month">Month</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Number of Periods</label>
+                    <div class="select-wrapper">
+                        <input type="number" id="periods" value="12" min="1" max="100">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Currency</label>
+                    <div class="select-wrapper">
+                        <select id="currency">
+                            <option value="$ USD">$ USD</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h4>Would you like to leverage a widget like this one in your campaigns?</h4>
+                <p>Widget like this are always valued by customers.</p>
+                <p>They are a great way to stimulate engagement and get more people to talk about your products.</p>
+                <p>It's also a great way to generate leads.</p>
+                <a href="#">Click here to learn more about how to get one.</a>
+                <div class="author">Logo: Designed by <strong>Freepik</strong></div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chart Section -->
+            <div class="card chart-card">
+                <div class="chart-header">
+                    <h3>Metrics Over Time</h3>
+                    <div class="legend">
+                        <span class="legend-item"><span class="dot green"></span> Profit</span>
+                        <span class="legend-item"><span class="dot blue"></span> Customers</span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="metricsChart"></canvas>
+                </div>
+                <div class="chart-x-axis">Period</div>
+            </div>
+
+            <!-- Revenue Section -->
+            <div class="section-title">
+                <h3>Revenue</h3>
+            </div>
+            <div class="grid-2">
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <label>Launching Customers <i class="far fa-question-circle"></i></label>
+                        <input type="number" id="lcm-input" value="119">
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="lcm-slider" min="0" max="1000" value="119" step="1">
+                        <div class="slider-labels">
+                            <span>0</span><span>1000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <label>Revenue Per Conversion <i class="far fa-question-circle"></i></label>
+                        <input type="number" id="rpc-input" value="64.8">
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="rpc-slider" min="0" max="1000" value="64.8" step="0.1">
+                        <div class="slider-labels">
+                            <span>0</span><span>1000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <label>Customer Growth Rate <i class="far fa-question-circle"></i></label>
+                        <input type="number" id="cgr-input" value="0.15">
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="cgr-slider" min="0" max="1" value="0.15" step="0.01">
+                        <div class="slider-labels">
+                            <span>0</span><span>1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <label>Average Response Rate <i class="far fa-question-circle"></i></label>
+                        <input type="number" id="arr-input" value="0.2">
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="arr-slider" min="0" max="1" value="0.2" step="0.01">
+                        <div class="slider-labels">
+                            <span>0</span><span>1</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Expenses Section -->
+            <div class="section-title">
+                <h3>Expenses</h3>
+            </div>
+            <div class="grid-2">
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <label>Customer Churn Rate <i class="far fa-question-circle"></i></label>
+                        <input type="number" id="ccr-input" value="0.02">
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="ccr-slider" min="0" max="1" value="0.02" step="0.01">
+                        <div class="slider-labels">
+                            <span>0</span><span>1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <label>Variable Cost <i class="far fa-question-circle"></i></label>
+                        <input type="number" id="vc-input" value="10.8">
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="vc-slider" min="0" max="1000" value="10.8" step="0.1">
+                        <div class="slider-labels">
+                            <span>0</span><span>1000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <label>Fixed Costs <i class="far fa-question-circle"></i></label>
+                        <input type="number" id="fc-input" value="175">
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="fc-slider" min="0" max="1000" value="175" step="1">
+                        <div class="slider-labels">
+                            <span>0</span><span>1000</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-card">
+                    <div class="slider-header">
+                        <label>Starting Cost <i class="far fa-question-circle"></i></label>
+                        <input type="number" id="sc-input" value="0">
+                    </div>
+                    <div class="slider-wrapper">
+                        <input type="range" id="sc-slider" min="0" max="1000" value="0" step="1">
+                        <div class="slider-labels">
+                            <span>0</span><span>1000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar sidebar-right">
+            <div class="card summary-card">
+                <h3>Campaign Summary</h3>
+                <p class="subtitle" id="profitability-status">Profitable in week #1</p>
+                <hr>
+                
+                <h4 id="summary-period">At week #12:</h4>
+                <div class="summary-stats">
+                    <div class="stat-row">
+                        <span>Customers:</span>
+                        <strong id="summary-customers">3052</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Revenue:</span>
+                        <strong class="green-text" id="summary-revenue">$39,558.73</strong>
+                    </div>
+                    <div class="stat-row">
+                        <span>Expenses:</span>
+                        <strong class="red-text" id="summary-expenses">$8,693.12</strong>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <span>Total Profit</span>
+                    <strong id="total-profit">$30,865.61</strong>
+                </div>
+
+                <div class="highlight-box">
+                    <span>Average Retention</span>
+                    <strong id="avg-retention">50.00 weeks</strong>
+                </div>
+
+                <div class="highlight-box">
+                    <span>Return on Investment</span>
+                    <strong id="roi">355.06%</strong>
+                </div>
+            </div>
+
+            <div class="card export-card">
+                <div class="card-header-icon">
+                    <h4>Export Data</h4>
+                    <i class="fas fa-download"></i>
+                </div>
+                <button class="btn btn-green"><i class="fas fa-download"></i> Download CSV</button>
+            </div>
+
+            <div class="card export-card">
+                <div class="card-header-icon">
+                    <h4>Load Data</h4>
+                    <i class="fas fa-upload"></i>
+                </div>
+                <button class="btn btn-blue"><i class="fas fa-upload"></i> Load CSV</button>
+            </div>
+
+            <div class="card connect-card">
+                <div class="card-header-icon">
+                    <h4>Let's connect</h4>
+                    <i class="fas fa-share-alt"></i>
+                </div>
+                <div class="social-grid">
+                    <button class="social-btn facebook"><i class="fab fa-facebook-f"></i></button>
+                    <button class="social-btn instagram"><i class="fab fa-instagram"></i></button>
+                    <button class="social-btn link"><i class="fas fa-link"></i></button>
+                    <button class="social-btn facebook-alt"><i class="fab fa-facebook-f"></i></button>
+                </div>
+            </div>
+        </aside>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
